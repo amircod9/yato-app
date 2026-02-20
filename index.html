@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <title>Yato Spotify Player</title>
+    <style>
+        :root { --sp-green: #1DB954; --sp-black: #121212; --sp-card: #181818; }
+        body { background-color: var(--sp-black); color: white; font-family: sans-serif; margin: 0; padding: 20px; overflow-x: hidden; }
+        .header { display: flex; align-items: center; margin-bottom: 30px; gap: 15px; }
+        .logo-img { width: 60px; height: 60px; border-radius: 15px; border: 1px solid #333; box-shadow: 0 0 15px rgba(255,255,255,0.1); }
+        .header h2 { color: var(--sp-green); margin: 0; font-size: 22px; letter-spacing: 1px; }
+        .track-list { display: flex; flex-direction: column; gap: 12px; }
+        .track-card { background: var(--sp-card); padding: 15px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; transition: 0.3s; cursor: pointer; border: 1px solid transparent; }
+        .track-card:active { transform: scale(0.97); background: #282828; }
+        .track-info { display: flex; flex-direction: column; gap: 4px; text-align: right; }
+        .track-name { font-weight: bold; font-size: 16px; color: #fff; }
+        .track-artist { color: #b3b3b3; font-size: 12px; }
+        .play-btn { color: var(--sp-green); font-size: 20px; }
+        .footer { text-align: center; color: #444; font-size: 11px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="https://s8.uupload.ir/th/r91v_1000299593.jpg" class="logo-img" alt="Yato Logo">
+        <h2>YATO PLAYER</h2>
+    </div>
+
+    <div class="track-list">
+        <div class="track-card" onclick="selectTrack('1')">
+            <div class="track-info">
+                <span class="track-name">موزیک شماره ۱</span>
+                <span class="track-artist">صالح یاتو - پخش اختصاصی</span>
+            </div>
+            <div class="play-btn">▶</div>
+        </div>
+
+        <div class="track-card" onclick="selectTrack('2')">
+            <div class="track-info">
+                <span class="track-name">موزیک شماره ۲</span>
+                <span class="track-artist">صالح یاتو - ریمیکس VIP</span>
+            </div>
+            <div class="play-btn">▶</div>
+        </div>
+    </div>
+
+    <div class="footer">نسخه ۲.۵ - تیم صالح یاتو</div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // باز شدن کامل مینی‌اپ در تلگرام
+        
+        // تنظیم رنگ دکمه پایینی تلگرام
+        tg.MainButton.setText("بستن پلیر").show();
+        tg.MainButton.onClick(() => tg.close());
+
+        function selectTrack(code) {
+            // ارسال کد به ربات و بستن خودکار مینی‌اپ
+            tg.sendData(code);
+            tg.close();
+        }
+    </script>
+</body>
+</html>
